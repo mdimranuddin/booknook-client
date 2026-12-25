@@ -131,8 +131,7 @@ proxy.js          protects the private routes
 
 ## 👤 Author
 
-**Mohammad Imran Uddin** · Full Stack Web Developer
+**Mohammad Imran Uddin** ·
 
 🐙 [GitHub](https://github.com/mdimranuddin) · 💼 [LinkedIn](https://www.linkedin.com/in/mohammadimranuddin) · 🌐 [Portfolio](https://mdimranuddin.vercel.app)
 
-⭐ If you like this project, give the repo a star.
