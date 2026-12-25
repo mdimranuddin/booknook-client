@@ -1,35 +1,55 @@
 # 📚 BookNook – A Small Online Library
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-22C55E)](https://booknook-client-rho.vercel.app)
 ![Next.js](https://img.shields.io/badge/Next.js-App_Router-000000?logo=nextdotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-DaisyUI-38BDF8?logo=tailwindcss&logoColor=white)
+![React](https://img.shields.io/badge/React-UI-61DAFB?logo=react&logoColor=black)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-Styling-38BDF8?logo=tailwindcss&logoColor=white)
+![DaisyUI](https://img.shields.io/badge/DaisyUI-Components-5A0EF8)
 ![BetterAuth](https://img.shields.io/badge/Auth-BetterAuth-7C3AED)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
 
 > ✨ **Add a book. Borrow a book. Return a book.**
-> BookNook is a small online library where readers share books and borrow them for a few days.
+> BookNook is a small online library where readers share books and borrow them for 7 days.
 
 ## 🔗 Links
 
-| | |
+| What | Link |
 |---|---|
-| 🌐 **Live Site** | https://booknook-client-rho.vercel.app |
-| 🖥️ **Server Repository** | https://github.com/mdimranuddin/booknook-server |
-| ⚙️ **Live API** | https://booknook-server-one.vercel.app |
+| 🌐 **Live site** | https://booknook-client-rho.vercel.app |
+| 🔧 **Live API** | https://booknook-server-one.vercel.app |
+| 💻 **Server repository** | https://github.com/mdimranuddin/booknook-server |
+
+## ⚡ Try it in 1 minute
+
+1. Open the [live site](https://booknook-client-rho.vercel.app) and click **Register**. Use any email. The password needs an uppercase letter, a lowercase letter and at least 6 characters. Or click **Continue with Google**.
+2. Open **All Books**, choose a book and click **Borrow This Book**.
+3. Go to **My Borrows** and click **Return Book**.
+4. Open **Add Book**, upload a cover and add your own book. Then edit or delete it in **My Books**.
+5. Click the moon button in the navbar to switch to dark mode.
+
+> ℹ️ The **Forgot password** link only shows a message. Password reset is not built yet.
 
 ## ✨ Features
 
-- 🔐 **Secure authentication:** email and password register and login, plus Google login, built with BetterAuth and the MongoDB adapter
-- 🛡️ **Private routes:** Add Book, My Books, My Borrows and Book Details need a login, and users come back to the page they wanted after login
-- 📖 **Full book management:** add books with image upload (imgbb), edit them in a modal, and delete them with a confirm popup
-- 🤝 **Smart borrowing:** borrow a book for 7 days, copies go down and up automatically, "Not Available" shows at 0 copies, and the same book cannot be borrowed twice
-- 🔑 **JWT-protected API:** the Express server verifies the token on every protected route, and only a book's owner can edit or delete it
-- 🏠 **Dynamic Home page:** Swiper slider, the 6 newest books from the database, a moving text strip, and extra sections
-- 🎨 **Modern UI:** sticker-style 3D design, floating book covers, tilt-on-hover cards and smooth Framer Motion animations
-- 🌗 **Dark and light mode:** one click in the Navbar, and your choice is remembered
-- 📱 **Responsive:** works on mobile, tablet and desktop, with a custom 404 page, loading spinners, page titles and toast messages
+### 🔐 Accounts
+- Email and password register and login, plus **Google login**, built with BetterAuth and the MongoDB adapter
+- Password rules: uppercase, lowercase and at least 6 characters
+- **Private routes**: logged-out users go to Login and come back to the page they wanted
+- The user stays logged in after a page refresh
 
-## 🗺️ Pages
+### 📖 Library
+- Add books with **image upload** (imgbb), edit them in a modal, and delete them with a confirm popup
+- **Borrow** a book for 7 days. Copies go down and up automatically, "Not Available" shows at 0 copies, and the same book cannot be borrowed twice
+- **My Borrows** table with a Return Book button
+- Only the **owner** of a book can edit or delete it
+
+### 🎨 Design
+- Sticker-style 3D look, floating book covers, tilt-on-hover cards and Framer Motion animations
+- **Dark and light mode**, remembered after a refresh
+- Fully responsive, with a custom 404 page, loading spinners, page titles and toast messages
+
+## 🧭 Pages
 
 | Route | Access | What it does |
 |---|---|---|
@@ -47,19 +67,33 @@
 
 | Area | Tools |
 |---|---|
-| 🖥️ **Client** | Next.js (App Router), Tailwind CSS, DaisyUI, Swiper.js, Framer Motion, Lucide icons, react-hot-toast |
-| 🔐 **Auth** | BetterAuth, MongoDB adapter, Google OAuth, JWT |
-| ⚙️ **Server** | Express.js, MongoDB (separate repository: `booknook-server`) |
-| 🖼️ **Images** | imgbb |
-| ☁️ **Hosting** | Vercel |
+| 💻 **Client** | Next.js (App Router), Tailwind CSS, DaisyUI, Swiper.js, Framer Motion, Lucide icons, react-hot-toast |
+| 🔑 **Auth** | BetterAuth, MongoDB adapter, Google OAuth, JWT |
+| 🔧 **Server** | Express.js and MongoDB, in a separate repository: `booknook-server` |
+| 🖼 **Images** | imgbb |
+| ☁ **Hosting** | Vercel |
 
-## 🧭 How It Works
+## 🔄 How It Works
 
 1. 👤 A user registers or signs in, and BetterAuth creates a session in MongoDB.
-2. 🎟️ For protected actions, the client asks BetterAuth for a **JWT token**.
+2. 🎟 For protected actions, the client asks BetterAuth for a **JWT token**.
 3. 📡 The client sends the token to the Express API in the `Authorization` header.
-4. ✅ The server checks the token against the public keys of the client, then does the action.
-5. 🗄️ MongoDB stores books and borrows. Copies change with `$inc` when a book is borrowed or returned.
+4. ✅ The server checks the token against the client's public keys, then does the action.
+5. 💾 MongoDB stores books and borrows. Copies change with `$inc` when a book is borrowed or returned.
+
+## 🔧 Environment Variables
+
+Create a `.env.local` file. Never commit it.
+
+| Variable | What it is for |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Address of the Express server |
+| `MONGODB_URI` | MongoDB connection string used by BetterAuth |
+| `BETTER_AUTH_SECRET` | Random secret for BetterAuth |
+| `BETTER_AUTH_URL` | Address of this client |
+| `NEXT_PUBLIC_IMGBB_KEY` | imgbb API key for book covers |
+| `GOOGLE_CLIENT_ID` | Google OAuth client id |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
 
 ## 🚀 Run Locally
 
@@ -70,32 +104,35 @@ npm install
 npm run dev
 ```
 
-Create a `.env.local` file with your own values:
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
-MONGODB_URI=your_mongodb_connection_string
-BETTER_AUTH_SECRET=your_random_secret
-BETTER_AUTH_URL=http://localhost:3000
-NEXT_PUBLIC_IMGBB_KEY=your_imgbb_api_key
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-```
-
-You also need the server running. See the [server repository](https://github.com/mdimranuddin/booknook-server).
+The app opens at `http://localhost:3000`. It also needs the server running. See the [server repository](https://github.com/mdimranuddin/booknook-server).
 
 ## 📁 Project Structure
 
 ```text
-app/          pages and routes (App Router)
-components/   reusable UI parts (Navbar, BookCard, forms, tables)
-lib/          BetterAuth setup and the API helper
-proxy.js      protects the private routes
+app/              pages and routes (App Router), including api/auth for BetterAuth
+components/       Navbar, Footer, BookCard, forms, tables, slider and more
+lib/              BetterAuth setup and the helper that sends the JWT
+proxy.js          protects the private routes
 ```
 
-## 👨‍💻 Author
+## 🧗 Challenges Solved
 
-**Mohammad Imran Uddin**
-🐙 GitHub: [@mdimranuddin](https://github.com/mdimranuddin)
+- **Two apps, one login.** The session cookie only works in Next.js, so the Express server could not read it. I used a signed JWT and let the server verify it with the client's public keys.
+- **Google login blocked by an existing email.** BetterAuth refused to link a Google account to an email that already existed. I enabled account linking for trusted providers.
+- **Safe borrowing.** Copies change with `$inc` and a `$gt: 0` filter, so a book can never go below 0 copies.
+- **Many settings across two deployments.** Login URLs, Google redirect links and database users had to match on both Vercel projects.
 
-Built as a learning project for the Programming Hero Full Stack Web Engineering course. 💜
+## 🔮 Future Improvements
+
+- Forgot password and email verification
+- Search, category filters and pagination on All Books
+- Overdue reminders and a borrow history page
+- Automated tests for the API routes
+
+## 👤 Author
+
+**Mohammad Imran Uddin** · Full Stack Web Developer
+
+🐙 [GitHub](https://github.com/mdimranuddin) · 💼 [LinkedIn](https://www.linkedin.com/in/mohammadimranuddin) · 🌐 [Portfolio](https://mdimranuddin.vercel.app)
+
+⭐ If you like this project, give the repo a star.
